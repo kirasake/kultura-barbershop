@@ -13,7 +13,7 @@ window.STATE =
   "skillDir": "C:/Users/X-GAMING/.claude/skills/autopilot",
   "baseCommit": "d02b36a",
   "startedAt": "2026-11-26T22:57:02+03:00",
-  "updatedAt": "2026-11-26T23:17:42+03:00",
+  "updatedAt": "2026-11-26T23:19:59+03:00",
   "finishedAt": null,
   "stages": [
     {
@@ -66,8 +66,8 @@ window.STATE =
   "requirements": {
     "total": 10,
     "done": 9,
-    "inTicket": 0,
-    "inSpec": 1,
+    "inTicket": 1,
+    "inSpec": 0,
     "placeholder": 0,
     "deferred": 0,
     "dropped": 0
@@ -110,6 +110,26 @@ window.STATE =
       "commit": "015bec2"
     },
     {
+      "id": "02",
+      "title": "Подготовка к публикации на GitHub Pages",
+      "requirements": [
+        "G01"
+      ],
+      "blockedBy": [
+        "01"
+      ],
+      "wave": 2,
+      "zone": [
+        "README.md",
+        ".nojekyll"
+      ],
+      "review": "нет",
+      "model": "обычная",
+      "status": "pending",
+      "retries": 0,
+      "repairs": 0
+    },
+    {
       "id": "F1",
       "title": "Правки по код-ревью ветки",
       "requirements": [
@@ -125,7 +145,8 @@ window.STATE =
       ],
       "review": "да — ремонт ветки",
       "model": "сильная",
-      "status": "pending",
+      "status": "in-progress",
+      "startedAt": "2026-11-26T23:17:43+03:00",
       "retries": 0,
       "repairs": 0
     }
@@ -166,9 +187,11 @@ window.STATE =
     "2026-11-26T23:02:55+03:00",
     "2026-11-26T23:14:58+03:00",
     "2026-11-26T23:14:59+03:00",
-    "2026-11-26T23:17:42+03:00"
+    "2026-11-26T23:17:42+03:00",
+    "2026-11-26T23:17:43+03:00",
+    "2026-11-26T23:19:59+03:00"
   ],
-  "rev": 22,
+  "rev": 25,
   "waiting": null,
   "waits": [],
   "log": [
@@ -310,6 +333,26 @@ window.STATE =
       "k": "add",
       "key": "report",
       "n": 6
+    },
+    {
+      "t": "2026-11-26T23:17:43+03:00",
+      "k": "ticket",
+      "ids": [
+        "F1"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-11-26T23:19:59+03:00",
+      "k": "tickets",
+      "n": 3
+    },
+    {
+      "t": "2026-11-26T23:19:59+03:00",
+      "k": "gate",
+      "g": "G3",
+      "ok": true,
+      "problems": 0
     }
   ],
   "reqList": [
@@ -360,8 +403,8 @@ window.STATE =
     },
     {
       "id": "G01",
-      "text": "«выложи потом на гитхаб»",
-      "status": "in-spec"
+      "text": "«выложи потом на гитхаб» + «публичный гитхаб и вклбчи чтобы сайт можно было запускать»",
+      "status": "in-ticket"
     }
   ],
   "gates": {
@@ -379,9 +422,9 @@ window.STATE =
       "deferred": 0
     },
     "G3": {
-      "ok": false,
-      "at": "2026-11-26T23:17:42+03:00",
-      "problems": 1
+      "ok": true,
+      "at": "2026-11-26T23:19:59+03:00",
+      "problems": 0
     }
   },
   "result": null,
