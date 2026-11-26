@@ -3,11 +3,18 @@
   'use strict';
 
   const root = document.documentElement;
-  root.classList.add('js');
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   window.kulturaReady = true;
+  // опоздали: инлайн-скрипт уже снял .js и контент виден — сначала показываем всё, потом возвращаем .js
+  const late = !root.classList.contains('js');
+  if (late) {
+    $$('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+    const p = document.querySelector('.preloader');
+    if (p) p.remove();
+  }
+  root.classList.add('js');
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   /* ---------- прелоадер: снимается на load, но не позже 2.5 с ---------- */
   const preloader = document.querySelector('.preloader');
@@ -43,7 +50,7 @@
       // после появления убираем задержку, чтобы hover был мгновенным
       setTimeout(() => el.style.setProperty('--reveal-delay', '0ms'), d + 1300);
     };
-    if (reduced || !('IntersectionObserver' in window)) {
+    if (late || reduced || !('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'));
       return;
     }
@@ -179,7 +186,7 @@
       count.textContent = `${index + 1} / ${links.length}`;
     };
     const open = (i) => {
-      lastFocus = document.activeElement;
+      lastFocus = links[i];
       show(i);
       box.classList.add('is-open');
       root.classList.add('lb-lock');
@@ -197,6 +204,15 @@
     box.addEventListener('click', (e) => { if (e.target === box) close(); });
     document.addEventListener('keydown', (e) => {
       if (!box.classList.contains('is-open')) return;
+      if (e.key === 'Tab') {
+        // фокус ходит по кругу только по кнопкам лайтбокса
+        const btns = $$('button', box);
+        const first = btns[0];
+        const last = btns[btns.length - 1];
+        const inside = box.contains(document.activeElement);
+        if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+      }
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowLeft') show(index - 1);
       if (e.key === 'ArrowRight') show(index + 1);

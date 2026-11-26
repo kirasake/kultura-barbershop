@@ -435,7 +435,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer__col a { transition: color .3s var(--ease); }
 .footer__col a:hover { color: var(--gold-2); }
 .footer__title { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text); margin-bottom: 8px; }
-.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 26px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: rgba(163, 157, 147, .75); }
+.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 26px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--muted); }
 
 /* ---------- мобильная кнопка ---------- */
 .mobile-bar { display: none; }
@@ -500,28 +500,33 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 980px) {
   :root { --header-h: 70px; }
-  .burger { display: block; z-index: 2; }
+  .js .burger { display: block; z-index: 2; }
   .header__phone { display: none; }
-  .nav {
+  .js .nav {
     position: fixed; inset: 0; z-index: 1;
     display: flex; flex-direction: column; justify-content: center; gap: 40px;
     padding: 100px var(--gutter) 60px;
     background: rgba(14, 14, 14, .97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility .5s;
   }
-  .nav-open .nav { opacity: 1; visibility: visible; }
+  .js .nav-open .nav { opacity: 1; visibility: visible; }
   .nav-open { overflow: hidden; }
-  .nav__list { flex-direction: column; gap: 6px; }
-  .nav__list a { display: inline-block; font: 600 clamp(32px, 8vw, 44px)/1.2 var(--font-serif); color: var(--text); transform: translateY(20px); opacity: 0; transition: transform .7s var(--ease), opacity .7s var(--ease), color .3s; }
-  .nav-open .nav__list a { transform: none; opacity: 1; }
-  .nav-open .nav__list li:nth-child(2) a { transition-delay: .05s; }
-  .nav-open .nav__list li:nth-child(3) a { transition-delay: .1s; }
-  .nav-open .nav__list li:nth-child(4) a { transition-delay: .15s; }
-  .nav-open .nav__list li:nth-child(5) a { transition-delay: .2s; }
-  .nav-open .nav__list li:nth-child(6) a { transition-delay: .25s; }
-  .nav__mobile-extra { display: grid; gap: 6px; }
-  .nav__phone { font-size: 20px; font-weight: 600; color: var(--gold); }
-  .nav__hours { color: var(--muted); font-size: 14px; }
+  .js .nav__list { flex-direction: column; gap: 6px; }
+  .js .nav__list a { display: inline-block; font: 600 clamp(32px, 8vw, 44px)/1.2 var(--font-serif); color: var(--text); transform: translateY(20px); opacity: 0; transition: transform .7s var(--ease), opacity .7s var(--ease), color .3s; }
+  .js .nav-open .nav__list a { transform: none; opacity: 1; }
+  .js .nav-open .nav__list li:nth-child(2) a { transition-delay: .05s; }
+  .js .nav-open .nav__list li:nth-child(3) a { transition-delay: .1s; }
+  .js .nav-open .nav__list li:nth-child(4) a { transition-delay: .15s; }
+  .js .nav-open .nav__list li:nth-child(5) a { transition-delay: .2s; }
+  .js .nav-open .nav__list li:nth-child(6) a { transition-delay: .25s; }
+  .js .nav__mobile-extra { display: grid; gap: 6px; }
+  .js .nav__phone { font-size: 20px; font-weight: 600; color: var(--gold); }
+  .js .nav__hours { color: var(--muted); font-size: 14px; }
+  /* без JS бургер не работает — меню видно списком под логотипом */
+  html:not(.js) .header { position: relative; }
+  html:not(.js) .header__inner { height: auto; flex-wrap: wrap; gap: 12px 24px; padding-block: 14px; }
+  html:not(.js) .nav { order: 3; width: 100%; }
+  html:not(.js) .nav__list { flex-wrap: wrap; gap: 6px 18px; }
   .logo, .header__actions { position: relative; z-index: 2; }
 
   .hero { padding-top: calc(var(--header-h) + 30px); }
