@@ -9,8 +9,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from find_run import find_run  # noqa: E402
+
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-FACTS = Path(__file__).resolve().parent.parent / ".autopilot" / "2026-11-26-kultura-barbershop--wip" / "facts.md"
+FACTS = find_run(Path(__file__).resolve().parent.parent) / "facts.md"
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
         "source", "track", "wbr", "path", "circle", "rect", "line", "polyline", "polygon", "use", "stop"}

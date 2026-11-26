@@ -3,12 +3,16 @@
 Источники — .autopilot/.../source-photos/ (их галерея на Яндекс Картах) и .../generated/.
 Исходники не меняются. Результат — assets/img/<имя по смыслу>.webp.
 """
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageOps
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from find_run import find_run  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-RUN = ROOT / ".autopilot" / "2026-11-26-kultura-barbershop--wip"
+RUN = find_run(ROOT)
 SRC = RUN / "source-photos"
 GEN = RUN / "generated"
 OUT = ROOT / "assets" / "img"
