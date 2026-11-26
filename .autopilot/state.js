@@ -11,9 +11,9 @@ window.STATE =
   "memoryFile": "AGENTS.md",
   "memoryOwner": "autopilot",
   "skillDir": "C:/Users/X-GAMING/.claude/skills/autopilot",
-  "baseCommit": null,
+  "baseCommit": "d02b36a",
   "startedAt": "2026-11-26T22:57:02+03:00",
-  "updatedAt": "2026-11-26T23:02:40+03:00",
+  "updatedAt": "2026-11-26T23:17:42+03:00",
   "finishedAt": null,
   "stages": [
     {
@@ -43,16 +43,20 @@ window.STATE =
     },
     {
       "id": "plan",
-      "status": "active",
-      "startedAt": "2026-11-26T23:01:15+03:00"
+      "status": "done",
+      "startedAt": "2026-11-26T23:01:15+03:00",
+      "finishedAt": "2026-11-26T23:02:55+03:00"
     },
     {
       "id": "build",
-      "status": "pending"
+      "status": "done",
+      "startedAt": "2026-11-26T23:02:55+03:00",
+      "finishedAt": "2026-11-26T23:14:59+03:00"
     },
     {
       "id": "review",
-      "status": "pending"
+      "status": "active",
+      "startedAt": "2026-11-26T23:14:59+03:00"
     },
     {
       "id": "final",
@@ -60,10 +64,10 @@ window.STATE =
     }
   ],
   "requirements": {
-    "total": 9,
-    "done": 0,
-    "inTicket": 9,
-    "inSpec": 0,
+    "total": 10,
+    "done": 9,
+    "inTicket": 0,
+    "inSpec": 1,
     "placeholder": 0,
     "deferred": 0,
     "dropped": 0
@@ -94,25 +98,60 @@ window.STATE =
       ],
       "review": "нет",
       "model": "сильная",
+      "status": "done",
+      "startedAt": "2026-11-26T23:02:55+03:00",
+      "finishedAt": "2026-11-26T23:14:58+03:00",
+      "retries": 0,
+      "repairs": 0,
+      "tests": {
+        "passed": 1,
+        "failed": 0
+      },
+      "commit": "015bec2"
+    },
+    {
+      "id": "F1",
+      "title": "Правки по код-ревью ветки",
+      "requirements": [
+        "R02",
+        "R09i"
+      ],
+      "blockedBy": [],
+      "wave": 2,
+      "zone": [
+        "index.html",
+        "css/",
+        "js/"
+      ],
+      "review": "да — ремонт ветки",
+      "model": "сильная",
       "status": "pending",
       "retries": 0,
       "repairs": 0
     }
   ],
-  "tests": null,
+  "tests": {
+    "passed": 1,
+    "failed": 0
+  },
   "debt": {
     "placeholders": [],
     "assumptions": [],
     "emptyEnv": []
   },
-  "additions": [],
+  "additions": [
+    "блок мастеров по именам из отзывов — ради R01"
+  ],
   "coverage": {
     "found": 3,
     "fixed": 3,
     "deferred": 0,
     "items": []
   },
-  "concerns": [],
+  "concerns": [
+    "index.html — виджет Яндекс-карты показывает свой рекламный баннер",
+    "index.html — заголовки секций — нейтральный текст по мотивам отзывов, сверить с владельцем"
+  ],
   "blind": null,
   "beats": [
     "2026-11-26T22:57:02+03:00",
@@ -122,9 +161,14 @@ window.STATE =
     "2026-11-26T22:59:58+03:00",
     "2026-11-26T23:01:15+03:00",
     "2026-11-26T23:02:39+03:00",
-    "2026-11-26T23:02:40+03:00"
+    "2026-11-26T23:02:40+03:00",
+    "2026-11-26T23:02:54+03:00",
+    "2026-11-26T23:02:55+03:00",
+    "2026-11-26T23:14:58+03:00",
+    "2026-11-26T23:14:59+03:00",
+    "2026-11-26T23:17:42+03:00"
   ],
-  "rev": 12,
+  "rev": 22,
   "waiting": null,
   "waits": [],
   "log": [
@@ -204,53 +248,120 @@ window.STATE =
       "g": "G3",
       "ok": true,
       "problems": 0
+    },
+    {
+      "t": "2026-11-26T23:02:55+03:00",
+      "k": "stage",
+      "id": "build",
+      "act": "start"
+    },
+    {
+      "t": "2026-11-26T23:02:55+03:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-11-26T23:14:58+03:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 1,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-11-26T23:14:58+03:00",
+      "k": "add",
+      "key": "additions",
+      "n": 1
+    },
+    {
+      "t": "2026-11-26T23:14:59+03:00",
+      "k": "add",
+      "key": "concerns",
+      "n": 2
+    },
+    {
+      "t": "2026-11-26T23:14:59+03:00",
+      "k": "stage",
+      "id": "review",
+      "act": "start"
+    },
+    {
+      "t": "2026-11-26T23:17:42+03:00",
+      "k": "tickets",
+      "n": 2
+    },
+    {
+      "t": "2026-11-26T23:17:42+03:00",
+      "k": "gate",
+      "g": "G3",
+      "ok": false,
+      "problems": 1
+    },
+    {
+      "t": "2026-11-26T23:17:42+03:00",
+      "k": "add",
+      "key": "report",
+      "n": 6
     }
   ],
   "reqList": [
     {
       "id": "R01",
       "text": "«сделай сайт для этого барбершопа» — сайт именно барбершопа «Культура»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R02",
       "text": "«с красивыми анимациями»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R03",
       "text": "«и актуальными ценами»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R04",
       "text": "«картинки можешь генеририовать сам»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R05",
       "text": "«картинки желательно брать с их источник»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R06",
       "text": "«вот референсы скинул» — визуальный стиль по двум референсам",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R07i",
       "text": "(подразумевается) клиент может записаться / связаться с барбершопом",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R08i",
       "text": "(подразумевается) адрес, часы работы и контакты барбершопа",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R09i",
       "text": "(подразумевается) сайт нормально выглядит на телефоне",
-      "status": "in-ticket"
+      "status": "done"
+    },
+    {
+      "id": "G01",
+      "text": "«выложи потом на гитхаб»",
+      "status": "in-spec"
     }
   ],
   "gates": {
@@ -258,7 +369,7 @@ window.STATE =
       "ok": true,
       "at": "2026-11-26T23:01:15+03:00",
       "open": 0,
-      "total": 9
+      "total": 10
     },
     "G2": {
       "ok": true,
@@ -268,10 +379,18 @@ window.STATE =
       "deferred": 0
     },
     "G3": {
-      "ok": true,
-      "at": "2026-11-26T23:02:40+03:00",
-      "problems": 0
+      "ok": false,
+      "at": "2026-11-26T23:17:42+03:00",
+      "problems": 1
     }
   },
-  "result": null
+  "result": null,
+  "report": [
+    "Заголовок «на Тургеневской» на экране 360px почти вплотную к краю — проверено вживую ниже",
+    "В открытом мобильном меню Tab уходит на страницу, после Esc фокус не возвращается на бургер",
+    "Превью для мессенджеров (og:image) заработает, когда у сайта будет домен — сейчас путь относительный",
+    "Отзыв Дмитрия стоит дважды — в «О нас» и в отзывах",
+    "Фоны финального блока и полосы цифр на очень больших экранах мягковаты — у них нет фото крупнее",
+    "Виджет Яндекс-карты показывает свой рекламный баннер; убрать можно только платным Static API с ключом"
+  ]
 }
