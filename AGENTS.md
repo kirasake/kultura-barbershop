@@ -7,8 +7,8 @@
 
 - Открыть `index.html` или `py -3 -m http.server 8080` в корне (сборки и npm нет). Пути на сайте относительные.
 - Проверка: `py -3 tools/check.py` (ожидаемо `OK: 32 img, 30 webp, 6 цен, 149 ссылок`; код выхода 1 при ошибке). Гонять после любой правки `index.html`, `css/styles.css` и `assets/`.
-- Пересборка картинок: `py -3 tools/build_images.py` (нужен Pillow). Таблица `PLAN` и список `GALLERY` в начале скрипта задают, какой исходник станет каким `assets/img/*.webp`; исходники лежат в `.autopilot/2026-11-26-kultura-barbershop--wip/source-photos` и `.../generated`, их не менять.
-- Публикация: GitHub Pages из корня ветки `main`, `.nojekyll` в корне. Локальная ветка сейчас `master`, не `main`: перед пушем сверь.
+- Пересборка картинок: `py -3 tools/build_images.py` (нужен Pillow). Таблица `PLAN` и список `GALLERY` в начале скрипта задают, какой исходник станет каким `assets/img/*.webp`; исходники лежат в `.autopilot/2026-11-26-kultura-barbershop/source-photos` и `.../generated`, их не менять.
+- Публикация: GitHub Pages из корня ветки `main`, `.nojekyll` в корне. Ветка — `main`, репозиторий https://github.com/kirasake/kultura-barbershop, сайт https://kirasake.github.io/kultura-barbershop/
 
 ## Где что лежит
 
@@ -16,7 +16,7 @@
 - `css/styles.css` — токены в `:root` (`--bg`, `--gold`, `--text`, `--muted`, `--font-*`), дальше стили по секциям.
 - `js/main.js` — один IIFE: прелоадер, reveal, шапка, бургер, счётчики, параллакс, лайтбокс. Хуки в разметке: `data-reveal`, `data-reveal-delay`, `data-count`, `data-decimals`, `data-parallax`, `data-lightbox`, `#burger`, `#nav`.
 - `tools/check.py` — линтер сайта; `tools/build_images.py` — конвертер фото в webp (≤ 450 КБ каждый).
-- `.autopilot/2026-11-26-kultura-barbershop--wip/facts.md` — единственный источник цен, текстов и контактов.
+- `.autopilot/2026-11-26-kultura-barbershop/facts.md` — единственный источник цен, текстов и контактов.
 
 ## Правила
 
